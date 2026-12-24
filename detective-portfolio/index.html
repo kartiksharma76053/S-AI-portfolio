@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kartik Sharma Portfolio</title>
+<meta name="claude:search" content="A one-page personal portfolio styled as a detective case file. It has a profile, interests, skills, a featured project, a resume.">
+<style>
+:root{--bg:#0d1420;--card:#162234;--ink:#eef3fa;--mute:#a9b8cc;--gold:#f5b942;--line:#2b3d57}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg) radial-gradient(#ffffff0d 1px,transparent 1px) 0 0/26px 26px;color:var(--ink);font:17px/1.65 system-ui,sans-serif}
+nav{position:sticky;top:0;z-index:2;display:flex;justify-content:center;gap:clamp(10px,3vw,28px);padding:14px 8px;background:#0d1420ee;border-bottom:1px solid var(--line)}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:clamp(.82rem,3vw,1rem)}
+nav a:hover,a{color:var(--gold)}
+section{max-width:900px;margin:auto;padding:52px 22px;scroll-margin-top:56px}
+.label{font:700 .8rem ui-monospace,monospace;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+h2{font-size:1.9rem;margin-bottom:22px}
+h3{color:var(--gold);margin-bottom:8px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+ul{padding-left:20px}
+.tags{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0}
+.tags li{border:1px solid var(--gold);border-radius:6px;padding:5px 16px;font:600 .95rem ui-monospace,monospace}
+.btn{display:inline-block;padding:10px 22px;border:2px solid var(--gold);border-radius:8px;background:none;color:var(--gold);font:700 1rem system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn.fill{background:var(--gold);color:#0d1420}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><a href="#profile">Profile</a><a href="#project">Projects</a><a href="#game">Game</a><a href="#skills">Skills</a><a href="#resume">Resume</a></nav>
+
+<style>
+.hero{display:flex;flex-wrap:wrap-reverse;gap:36px;align-items:center;justify-content:center}
+.hero>div:first-child{flex:1 1 300px}
+.hero h1{font-size:clamp(2.4rem,8vw,4rem);line-height:1.1;margin:8px 0 12px}
+.photo{background:#f3ead6;color:#26200f;padding:12px 12px 8px;transform:rotate(3deg);box-shadow:0 14px 34px #0009;text-align:center;font:700 .9rem ui-monospace,monospace}
+.photo img{display:block;width:220px;height:270px;object-fit:cover;object-position:top;margin-bottom:6px}
+</style>
+<section id="profile" class="hero">
+<div>
+<div class="label">Case file: the developer</div>
+<h1>Kartik Sharma</h1>
+<p>Hi, I'm from Himachal Pradesh. I'm an adventurous person who loves swimming, and I love solving problems of every kind, especially when I've learned the subject really well.</p>
+<div class="row"><a class="btn fill" href="#project">Open my project</a><a class="btn" href="#resume">View resume</a></div>
+</div>
+<figure class="photo"><img src="photo.jpg" alt="Kartik Sharma">SUBJECT: KARTIK SHARMA</figure>
+</section>
+
+<section id="project">
+<div class="label">My projects: project 1</div>
+<h2>Digital Detective</h2>
+<div class="card" style="border-left:6px solid var(--gold)">
+<p>A detective-themed Python project where the player follows clues and uses logical reasoning to solve a case.</p>
+<div class="grid" style="margin:18px 0"><div><h3>1. Follow</h3><p>The player follows the clues.</p></div><div><h3>2. Reason</h3><p>Logic connects the clues.</p></div><div><h3>3. Solve</h3><p>The case is solved.</p></div></div>
+<ul class="tags"><li>Python</li><li>HTML</li><li>Bash</li></ul>
+<div class="row"><a class="btn" href="https://github.com/kartiksharma76053/digital-detective-8006" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
+</div>
+</section>
+
+<style>
+.game .level,.game .win,.game .no{display:none}
+.game #level1{display:block}
+.game label{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:8px;padding:10px 16px;margin-top:10px;cursor:pointer}
+.game label:hover,.game label:has(:focus-visible){border-color:var(--gold)}
+.game input{accent-color:var(--gold)}
+.game summary{cursor:pointer;color:var(--gold);margin-top:14px}
+.game .no{color:#ff9b8a;font-weight:700;margin-top:12px}
+.game:has(#level1 .yes:checked) #level1{display:none}
+.game:has(#level1 .yes:checked) #level2{display:block}
+.game:has(#level1 .bad:checked) #level1 .no{display:block}
+.game:has(#level2 .yes:checked) #level2{display:none}
+.game:has(#level2 .yes:checked) #level3{display:block}
+.game:has(#level2 .bad:checked) #level2 .no{display:block}
+.game:has(#level3 .yes:checked) #level3{display:none}
+.game:has(#level3 .yes:checked) #level4{display:block}
+.game:has(#level3 .bad:checked) #level3 .no{display:block}
+.game:has(#level4 .yes:checked) #level4{display:none}
+.game:has(#level4 .yes:checked) #level5{display:block}
+.game:has(#level4 .bad:checked) #level4 .no{display:block}
+.game:has(#level5 .yes:checked) #level5{display:none}
+.game:has(#level5 .yes:checked) .win{display:block}
+.game:has(#level5 .bad:checked) #level5 .no{display:block}
+</style>
+<section id="game" style="padding-top:0">
+<div class="label">Project 2: puzzle game</div>
+<h2>Mind Detective</h2>
+<p style="margin-bottom:16px">A brain-teasing game for ages 13 and up. Solve all five clues to close the case.</p>
+<form class="card game">
+<div class="level" id="level1"><div class="label">Level 1 of 5</div><h3>The locked diary</h3><p>The code is the next number: 2, 6, 12, 20, 30, ?</p>
+<label><input type="radio" name="q1" class="bad" id="q1-0">36</label>
+<label><input type="radio" name="q1" class="yes" id="q1-1">42</label>
+<label><input type="radio" name="q1" class="bad" id="q1-2">40</label>
+<p class="no">Not quite. Think again!</p>
+<details><summary>Need a hint?</summary><p>Look at the gap between each pair of numbers.</p></details></div>
+<div class="level" id="level2"><div class="label">Level 2 of 5</div><h3>The secret word</h3><p>If CAT = 24, what is DOG?</p>
+<label><input type="radio" name="q2" class="yes" id="q2-0">26</label>
+<label><input type="radio" name="q2" class="bad" id="q2-1">24</label>
+<label><input type="radio" name="q2" class="bad" id="q2-2">28</label>
+<p class="no">Not quite. Think again!</p>
+<details><summary>Need a hint?</summary><p>A = 1, B = 2, C = 3. Add the letters.</p></details></div>
+<div class="level" id="level3"><div class="label">Level 3 of 5</div><h3>Three boxes</h3><p>Only ONE label is true. Red says: "The key is here." Blue says: "The key is not here." Green says: "The key is not in Red." Where is the key?</p>
+<label><input type="radio" name="q3" class="bad" id="q3-0">Red box</label>
+<label><input type="radio" name="q3" class="yes" id="q3-1">Blue box</label>
+<label><input type="radio" name="q3" class="bad" id="q3-2">Green box</label>
+<p class="no">Not quite. Think again!</p>
+<details><summary>Need a hint?</summary><p>Try the key in each box and count the true labels.</p></details></div>
+<div class="level" id="level4"><div class="label">Level 4 of 5</div><h3>The deep well</h3><p>A snail is at the bottom of a 10 m well. Each day it climbs 3 m, and each night it slides back 2 m. On which day does it get out?</p>
+<label><input type="radio" name="q4" class="bad" id="q4-0">Day 10</label>
+<label><input type="radio" name="q4" class="bad" id="q4-1">Day 7</label>
+<label><input type="radio" name="q4" class="yes" id="q4-2">Day 8</label>
+<p class="no">Not quite. Think again!</p>
+<details><summary>Need a hint?</summary><p>On the last day it gets out before it can slide.</p></details></div>
+<div class="level" id="level5"><div class="label">Level 5 of 5</div><h3>The final suspect</h3><p>Riya is taller than Aman. Dev is shorter than Aman. Sara is taller than Riya. The thief is the second shortest. Who is it?</p>
+<label><input type="radio" name="q5" class="bad" id="q5-0">Dev</label>
+<label><input type="radio" name="q5" class="yes" id="q5-1">Aman</label>
+<label><input type="radio" name="q5" class="bad" id="q5-2">Riya</label>
+<p class="no">Not quite. Think again!</p>
+<details><summary>Need a hint?</summary><p>Write the four names in order of height.</p></details></div>
+<div class="win"><h3>🏆 Case closed!</h3><p>You solved all five puzzles. You are a true Mind Detective.</p></div>
+<div class="row"><button class="btn" type="reset">Restart game</button></div>
+</form>
+</section>
+
+<section>
+<div class="label">Evidence A</div>
+<h2>What I love</h2>
+<div class="grid">
+<div class="card"><h3>🏔️ Adventure</h3><p>I enjoy trying new things and exploring.</p></div>
+<div class="card"><h3>🏊 Swimming</h3><p>Being in the water is one of my favourite things.</p></div>
+<div class="card"><h3>🧩 Problem solving</h3><p>I learn something properly, then use it to crack problems.</p></div>
+</div>
+</section>
+
+<style>
+.stats{text-align:center}.stats b{display:block;font-size:2.6rem;color:var(--gold);line-height:1.2}
+</style>
+<section id="skills">
+<div class="label">Evidence B</div>
+<h2>Skills</h2>
+<ul class="tags"><li>Python</li><li>HTML and CSS</li><li>Bash</li><li>VS Code</li></ul>
+</section>
+
+<section>
+<div class="label">My method</div>
+<h2>How I solve a problem</h2>
+<div class="grid">
+<div class="card"><h3>1. Learn</h3><p>I understand the subject properly first.</p></div>
+<div class="card"><h3>2. Break it down</h3><p>I split the problem into small clues.</p></div>
+<div class="card"><h3>3. Test</h3><p>I try an idea and check the result.</p></div>
+<div class="card"><h3>4. Solve</h3><p>I fix what fails until it works.</p></div>
+</div>
+</section>
+
+<style>
+.paper{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--gold);border-radius:14px;overflow:hidden}
+.top{display:flex;flex-wrap:wrap-reverse;align-items:center;justify-content:space-between;gap:24px;padding:32px 28px;border-bottom:1px dashed var(--line)}
+.name{font-size:clamp(2.2rem,7vw,3.4rem);font-weight:800;line-height:1.1}
+.role{font:700 .95rem ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-top:8px}
+.face{background:#f3ead6;padding:10px;transform:rotate(3deg);box-shadow:0 10px 26px #0009;margin:auto}
+.face img{display:block;width:150px;height:180px;object-fit:cover;object-position:top}
+.cols{display:flex;flex-wrap:wrap;padding:12px 28px 28px}
+.side{flex:1 1 260px;padding-right:22px;overflow-wrap:anywhere;font-size:.95rem}
+.main{flex:999 1 300px;padding-left:26px;border-left:1px solid var(--line)}
+.paper h3{font:700 .85rem ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:22px 0 10px}
+.paper p{margin-bottom:6px}
+@media (max-width:640px){.main{padding-left:0;border-left:0}.side{padding-right:0}}
+</style>
+<section id="resume">
+<div class="label">Full record</div>
+<h2>Resume</h2>
+<div class="paper">
+<div class="top"><div><div class="name">Kartik Sharma</div><div class="role">Aspiring Software Engineer</div><div class="rule"></div></div><div class="face"><img src="photo.jpg" alt="Kartik Sharma"></div></div>
+<div class="cols">
+<div class="side">
+<h3>Contact</h3>
+<p><a href="mailto:kartiksharma76053@gmail.com">kartiksharma76053@gmail.com</a><br>Mandi, Himachal Pradesh<br><a href="https://github.com/kartiksharma76053" target="_blank" rel="noopener">github.com/kartiksharma76053</a></p>
+<h3>Skills</h3>
+<p><strong>Languages</strong><br>Python, HTML, CSS, Bash</p>
+<p><strong>Tools</strong><br>VS Code</p>
+<p><strong>Strength</strong><br>Problem solving</p>
+<h3>Interests</h3><ul><li>Swimming</li><li>Adventure</li><li>Bodybuilding</li><li>Weightlifting</li></ul>
+</div>
+<div class="main">
+<h3>Objective</h3><p>Student at Newton School of Technology, seeking to grow as a software engineer by gaining practical experience, strengthening programming fundamentals and contributing to meaningful projects.</p>
+<h3>Education</h3><p><strong>Newton School of Technology</strong><br>2026 – 2030 (Expected)</p>
+<h3>Projects</h3><p><strong>Digital Detective</strong> · Python<br><a href="https://github.com/kartiksharma76053/digital-detective-8006" target="_blank" rel="noopener">View on GitHub</a></p>
+<ul><li>A detective-themed project in which the player solves a case</li><li>Players follow clues and apply logical reasoning</li></ul>
+<p><strong>Mind Detective</strong> · HTML, CSS</p>
+<ul><li>A five-level logic puzzle game for ages 13 and up</li></ul>
+<h3>Achievements</h3><ul><li>2-time Mr. Himachal in bodybuilding</li><li>2-time winner in weightlifting</li></ul>
+</div>
+</div>
+</div>
+</section>
+
+</body>
+</html>
