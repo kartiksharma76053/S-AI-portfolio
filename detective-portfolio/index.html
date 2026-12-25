@@ -60,67 +60,220 @@ ul{padding-left:20px}
 </section>
 
 <style>
-.game .level,.game .win,.game .no{display:none}
-.game #level1{display:block}
-.game label{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:8px;padding:10px 16px;margin-top:10px;cursor:pointer}
-.game label:hover,.game label:has(:focus-visible){border-color:var(--gold)}
-.game input{accent-color:var(--gold)}
-.game summary{cursor:pointer;color:var(--gold);margin-top:14px}
-.game .no{color:#ff9b8a;font-weight:700;margin-top:12px}
-.game:has(#level1 .yes:checked) #level1{display:none}
-.game:has(#level1 .yes:checked) #level2{display:block}
-.game:has(#level1 .bad:checked) #level1 .no{display:block}
-.game:has(#level2 .yes:checked) #level2{display:none}
-.game:has(#level2 .yes:checked) #level3{display:block}
-.game:has(#level2 .bad:checked) #level2 .no{display:block}
-.game:has(#level3 .yes:checked) #level3{display:none}
-.game:has(#level3 .yes:checked) #level4{display:block}
-.game:has(#level3 .bad:checked) #level3 .no{display:block}
-.game:has(#level4 .yes:checked) #level4{display:none}
-.game:has(#level4 .yes:checked) #level5{display:block}
-.game:has(#level4 .bad:checked) #level4 .no{display:block}
-.game:has(#level5 .yes:checked) #level5{display:none}
-.game:has(#level5 .yes:checked) .win{display:block}
-.game:has(#level5 .bad:checked) #level5 .no{display:block}
+.arcade{max-width:560px;margin:auto;text-align:center}
+.arcade input{position:absolute;opacity:0}
+.menu{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:20px}
+.menu label,.next.btn{cursor:pointer}
+.menu label{border:2px solid var(--gold);border-radius:8px;padding:9px 16px;font-weight:700;color:var(--gold)}
+.menu label:has(:checked){background:var(--gold);color:#0d1420}
+.arcade label:has(:focus-visible){outline:3px solid #fff}
+.panel,.lv,.next{display:none}
+.arcade:has(#m-hunt:checked) .p-hunt,.arcade:has(#m-odd:checked) .p-odd,.arcade:has(#m-bal:checked) .p-bal,.arcade:has(#m-quit:checked) .p-quit{display:block}
+.lv1{display:block}
+.lv h3{margin-bottom:12px}
+.lv{counter-reset:found}
+.lv input.need:checked{counter-increment:found}
+.lv:not(:has(input.need:not(:checked))) .next{display:inline-block}
+.foot{min-height:56px;margin-top:8px}
+.score{font:700 1.1rem ui-monospace,monospace;color:var(--gold);margin:10px 0}
+.score:after{content:counter(found)}
+.find{font-size:1.4rem;margin-bottom:8px}
+.scene,.sky2{position:relative;border:10px solid #3a200f;border-radius:12px;overflow:hidden;box-shadow:0 16px 34px #000a}
+.scene svg{display:block;width:100%;height:auto}
+.sky2{aspect-ratio:1;background:linear-gradient(#4fa8e8,#bfe6ff 75%,#6bbf59 75%)}
+.tap{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;display:flex;align-items:center;justify-content:center;border-radius:50%;cursor:pointer;border:3px solid transparent}
+.clue{font-size:clamp(18px,5vw,27px)}
+.clue span{display:block;filter:brightness(.85)}
+.clue:has(:checked){border-color:#ffd54a;background:#ffd54a66;box-shadow:0 0 18px #ffd54a}
+.balloon{font-size:2.3rem}
+.balloon span{animation:bob ease-in-out infinite alternate}
+.balloon:has(:checked){pointer-events:none}
+.balloon:has(:checked) span{font-size:0;animation:none}
+.balloon:has(:checked):after{content:"💥";animation:pop .7s forwards}
+@keyframes bob{from{transform:translate(-7px,10px)}to{transform:translate(7px,-12px)}}
+@keyframes pop{to{transform:scale(1.8);opacity:0}}
+.board{display:grid;gap:6px}
+.tile{background:var(--card);border:2px solid var(--line);border-radius:8px;padding:6px 0;font-size:clamp(1.4rem,6vw,2.2rem);cursor:pointer}
+.tile.wrong:has(:checked){background:#7a2620;border-color:#ff6b5a}
+.tile.right:has(:checked){background:#1f6b42;border-color:#5fe39a}
+.arcade:has(#hgo1:checked) .p-hunt .lv1{display:none}
+.arcade:has(#hgo1:checked) .p-hunt .lv2{display:block}
+.arcade:has(#hgo2:checked) .p-hunt .lv2{display:none}
+.arcade:has(#hgo2:checked) .p-hunt .lv3{display:block}
+.arcade:has(#hgo3:checked) .p-hunt .lv3{display:none}
+.arcade:has(#hgo3:checked) .p-hunt .lv4{display:block}
+.arcade:has(#hgo4:checked) .p-hunt .lv4{display:none}
+.arcade:has(#hgo4:checked) .p-hunt .lv5{display:block}
+.arcade:has(#ogo1:checked) .p-odd .lv1{display:none}
+.arcade:has(#ogo1:checked) .p-odd .lv2{display:block}
+.arcade:has(#ogo2:checked) .p-odd .lv2{display:none}
+.arcade:has(#ogo2:checked) .p-odd .lv3{display:block}
+.arcade:has(#ogo3:checked) .p-odd .lv3{display:none}
+.arcade:has(#ogo3:checked) .p-odd .lv4{display:block}
+.arcade:has(#ogo4:checked) .p-odd .lv4{display:none}
+.arcade:has(#ogo4:checked) .p-odd .lv5{display:block}
+.arcade:has(#ogo5:checked) .p-odd .lv5{display:none}
+.arcade:has(#ogo5:checked) .p-odd .lv6{display:block}
+.arcade:has(#ogo6:checked) .p-odd .lv6{display:none}
+.arcade:has(#ogo6:checked) .p-odd .lv7{display:block}
+.arcade:has(#ogo7:checked) .p-odd .lv7{display:none}
+.arcade:has(#ogo7:checked) .p-odd .lv8{display:block}
+.arcade:has(#bgo1:checked) .p-bal .lv1{display:none}
+.arcade:has(#bgo1:checked) .p-bal .lv2{display:block}
+.arcade:has(#bgo2:checked) .p-bal .lv2{display:none}
+.arcade:has(#bgo2:checked) .p-bal .lv3{display:block}
+.arcade:has(#bgo3:checked) .p-bal .lv3{display:none}
+.arcade:has(#bgo3:checked) .p-bal .lv4{display:block}
+.arcade:has(#bgo4:checked) .p-bal .lv4{display:none}
+.arcade:has(#bgo4:checked) .p-bal .lv5{display:block}
+@media (prefers-reduced-motion:reduce){.balloon span{animation:none}}
 </style>
 <section id="game" style="padding-top:0">
-<div class="label">Project 2: puzzle game</div>
-<h2>Mind Detective</h2>
-<p style="margin-bottom:16px">A brain-teasing game for ages 13 and up. Solve all five clues to close the case.</p>
-<form class="card game">
-<div class="level" id="level1"><div class="label">Level 1 of 5</div><h3>The locked diary</h3><p>The code is the next number: 2, 6, 12, 20, 30, ?</p>
-<label><input type="radio" name="q1" class="bad" id="q1-0">36</label>
-<label><input type="radio" name="q1" class="yes" id="q1-1">42</label>
-<label><input type="radio" name="q1" class="bad" id="q1-2">40</label>
-<p class="no">Not quite. Think again!</p>
-<details><summary>Need a hint?</summary><p>Look at the gap between each pair of numbers.</p></details></div>
-<div class="level" id="level2"><div class="label">Level 2 of 5</div><h3>The secret word</h3><p>If CAT = 24, what is DOG?</p>
-<label><input type="radio" name="q2" class="yes" id="q2-0">26</label>
-<label><input type="radio" name="q2" class="bad" id="q2-1">24</label>
-<label><input type="radio" name="q2" class="bad" id="q2-2">28</label>
-<p class="no">Not quite. Think again!</p>
-<details><summary>Need a hint?</summary><p>A = 1, B = 2, C = 3. Add the letters.</p></details></div>
-<div class="level" id="level3"><div class="label">Level 3 of 5</div><h3>Three boxes</h3><p>Only ONE label is true. Red says: "The key is here." Blue says: "The key is not here." Green says: "The key is not in Red." Where is the key?</p>
-<label><input type="radio" name="q3" class="bad" id="q3-0">Red box</label>
-<label><input type="radio" name="q3" class="yes" id="q3-1">Blue box</label>
-<label><input type="radio" name="q3" class="bad" id="q3-2">Green box</label>
-<p class="no">Not quite. Think again!</p>
-<details><summary>Need a hint?</summary><p>Try the key in each box and count the true labels.</p></details></div>
-<div class="level" id="level4"><div class="label">Level 4 of 5</div><h3>The deep well</h3><p>A snail is at the bottom of a 10 m well. Each day it climbs 3 m, and each night it slides back 2 m. On which day does it get out?</p>
-<label><input type="radio" name="q4" class="bad" id="q4-0">Day 10</label>
-<label><input type="radio" name="q4" class="bad" id="q4-1">Day 7</label>
-<label><input type="radio" name="q4" class="yes" id="q4-2">Day 8</label>
-<p class="no">Not quite. Think again!</p>
-<details><summary>Need a hint?</summary><p>On the last day it gets out before it can slide.</p></details></div>
-<div class="level" id="level5"><div class="label">Level 5 of 5</div><h3>The final suspect</h3><p>Riya is taller than Aman. Dev is shorter than Aman. Sara is taller than Riya. The thief is the second shortest. Who is it?</p>
-<label><input type="radio" name="q5" class="bad" id="q5-0">Dev</label>
-<label><input type="radio" name="q5" class="yes" id="q5-1">Aman</label>
-<label><input type="radio" name="q5" class="bad" id="q5-2">Riya</label>
-<p class="no">Not quite. Think again!</p>
-<details><summary>Need a hint?</summary><p>Write the four names in order of height.</p></details></div>
-<div class="win"><h3>🏆 Case closed!</h3><p>You solved all five puzzles. You are a true Mind Detective.</p></div>
-<div class="row"><button class="btn" type="reset">Restart game</button></div>
+<div class="label">Project 2: games for children</div>
+<h2>Mind Detective Arcade</h2>
+<p style="margin-bottom:16px">Pick a game. Finish a round, then tap Next. Tap Quit whenever you like.</p>
+<div class="arcade">
+<div class="menu"><label><input type="radio" name="menu" id="m-hunt" checked>🔍 Hidden Clues</label><label><input type="radio" name="menu" id="m-odd">👀 Odd One Out</label><label><input type="radio" name="menu" id="m-bal">🎈 Balloon Pop</label><label><input type="radio" name="menu" id="m-quit">🚪 Quit</label></div>
+<form class="panel p-hunt">
+<div class="lv lv1"><h3>Round 1 of 5: find the clues</h3>
+<p class="find">Find: 👓 👣 💎 🧤 🔑</p><div class="scene"><svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="290" fill="#345066"/><rect y="290" width="400" height="110" fill="#6e4122"/><path d="M0 320H400M0 355H400M70 290V320M210 320V355M320 355V400M120 355V400" stroke="#4a2a12" stroke-width="3"/><rect x="24" y="40" width="140" height="190" fill="#4a2a12"/><rect x="30" y="46" width="128" height="178" fill="#2e180a"/><rect x="34" y="56" width="14" height="44" fill="#8a1c12"/><rect x="51" y="48" width="14" height="52" fill="#1f4e6e"/><rect x="68" y="62" width="14" height="38" fill="#b7832a"/><rect x="85" y="51" width="14" height="49" fill="#3f6b3a"/><rect x="102" y="58" width="14" height="42" fill="#6d3a75"/><rect x="119" y="45" width="14" height="55" fill="#a4532a"/><rect x="136" y="60" width="14" height="40" fill="#2f5d62"/><rect x="34" y="121" width="14" height="44" fill="#8a1c12"/><rect x="51" y="113" width="14" height="52" fill="#1f4e6e"/><rect x="68" y="127" width="14" height="38" fill="#b7832a"/><rect x="85" y="116" width="14" height="49" fill="#3f6b3a"/><rect x="102" y="123" width="14" height="42" fill="#6d3a75"/><rect x="119" y="110" width="14" height="55" fill="#a4532a"/><rect x="136" y="125" width="14" height="40" fill="#2f5d62"/><path d="M30 100H158M30 165H158" stroke="#8a5a2a" stroke-width="6"/><rect x="245" y="35" width="120" height="110" fill="#10213f" stroke="#c9a15a" stroke-width="7"/><circle cx="335" cy="65" r="17" fill="#fff1b8"/><path d="M305 35V145M245 90H365" stroke="#c9a15a" stroke-width="4"/><circle cx="205" cy="70" r="26" fill="#f3ead6" stroke="#8a5a2a" stroke-width="5"/><path d="M205 70V52M205 70L219 78" stroke="#222" stroke-width="3"/><rect x="120" y="222" width="180" height="18" fill="#8a5a2a"/><path d="M134 240V330M286 240V330" stroke="#5a3616" stroke-width="12"/><path d="M250 222V180" stroke="#c9a15a" stroke-width="6"/><path d="M225 185L238 152H264L277 185Z" fill="#2f7d57"/><path d="M228 186L180 222H290L275 186Z" fill="#ffe08a" opacity=".3"/><rect x="145" y="206" width="48" height="16" fill="#f3ead6"/><rect x="200" y="200" width="18" height="22" fill="#b3160b"/><path d="M330 330h44l-8 40h-28Z" fill="#a4532a"/><g fill="#3f7a45"><ellipse cx="352" cy="295" rx="14" ry="38"/><ellipse cx="332" cy="307" rx="12" ry="30" transform="rotate(-35 332 307)"/><ellipse cx="373" cy="307" rx="12" ry="30" transform="rotate(35 373 307)"/></g><ellipse cx="120" cy="365" rx="100" ry="26" fill="#8a1c12"/><ellipse cx="120" cy="365" rx="70" ry="17" fill="none" stroke="#e8b84a" stroke-width="3"/></svg>
+<label class="tap clue" style="left:14.9%;top:53.4%"><input type="checkbox" class="need" id="h1-0" aria-label="Glasses"><span style="transform:rotate(-35deg);font-size:93%">👓</span></label>
+<label class="tap clue" style="left:39.0%;top:14.7%"><input type="checkbox" class="need" id="h1-1" aria-label="Footprints"><span style="transform:rotate(31deg);font-size:93%">👣</span></label>
+<label class="tap clue" style="left:76.8%;top:20.0%"><input type="checkbox" class="need" id="h1-2" aria-label="Diamond"><span style="transform:rotate(-23deg);font-size:93%">💎</span></label>
+<label class="tap clue" style="left:86.7%;top:56.7%"><input type="checkbox" class="need" id="h1-3" aria-label="Glove"><span style="transform:rotate(-3deg);font-size:93%">🧤</span></label>
+<label class="tap clue" style="left:41.5%;top:89.1%"><input type="checkbox" class="need" id="h1-4" aria-label="Key"><span style="transform:rotate(13deg);font-size:93%">🔑</span></label>
+</div><p class="score">Found: </p>
+<div class="foot"><label class="next btn fill"><input type="checkbox" id="hgo1">Next round →</label></div></div>
+<div class="lv lv2"><h3>Round 2 of 5: find the clues</h3>
+<p class="find">Find: 👣 📷 🔍 ⌚ 🧤</p><div class="scene"><svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="290" fill="#345066"/><rect y="290" width="400" height="110" fill="#6e4122"/><path d="M0 320H400M0 355H400M70 290V320M210 320V355M320 355V400M120 355V400" stroke="#4a2a12" stroke-width="3"/><rect x="24" y="40" width="140" height="190" fill="#4a2a12"/><rect x="30" y="46" width="128" height="178" fill="#2e180a"/><rect x="34" y="56" width="14" height="44" fill="#8a1c12"/><rect x="51" y="48" width="14" height="52" fill="#1f4e6e"/><rect x="68" y="62" width="14" height="38" fill="#b7832a"/><rect x="85" y="51" width="14" height="49" fill="#3f6b3a"/><rect x="102" y="58" width="14" height="42" fill="#6d3a75"/><rect x="119" y="45" width="14" height="55" fill="#a4532a"/><rect x="136" y="60" width="14" height="40" fill="#2f5d62"/><rect x="34" y="121" width="14" height="44" fill="#8a1c12"/><rect x="51" y="113" width="14" height="52" fill="#1f4e6e"/><rect x="68" y="127" width="14" height="38" fill="#b7832a"/><rect x="85" y="116" width="14" height="49" fill="#3f6b3a"/><rect x="102" y="123" width="14" height="42" fill="#6d3a75"/><rect x="119" y="110" width="14" height="55" fill="#a4532a"/><rect x="136" y="125" width="14" height="40" fill="#2f5d62"/><path d="M30 100H158M30 165H158" stroke="#8a5a2a" stroke-width="6"/><rect x="245" y="35" width="120" height="110" fill="#10213f" stroke="#c9a15a" stroke-width="7"/><circle cx="335" cy="65" r="17" fill="#fff1b8"/><path d="M305 35V145M245 90H365" stroke="#c9a15a" stroke-width="4"/><circle cx="205" cy="70" r="26" fill="#f3ead6" stroke="#8a5a2a" stroke-width="5"/><path d="M205 70V52M205 70L219 78" stroke="#222" stroke-width="3"/><rect x="120" y="222" width="180" height="18" fill="#8a5a2a"/><path d="M134 240V330M286 240V330" stroke="#5a3616" stroke-width="12"/><path d="M250 222V180" stroke="#c9a15a" stroke-width="6"/><path d="M225 185L238 152H264L277 185Z" fill="#2f7d57"/><path d="M228 186L180 222H290L275 186Z" fill="#ffe08a" opacity=".3"/><rect x="145" y="206" width="48" height="16" fill="#f3ead6"/><rect x="200" y="200" width="18" height="22" fill="#b3160b"/><path d="M330 330h44l-8 40h-28Z" fill="#a4532a"/><g fill="#3f7a45"><ellipse cx="352" cy="295" rx="14" ry="38"/><ellipse cx="332" cy="307" rx="12" ry="30" transform="rotate(-35 332 307)"/><ellipse cx="373" cy="307" rx="12" ry="30" transform="rotate(35 373 307)"/></g><ellipse cx="120" cy="365" rx="100" ry="26" fill="#8a1c12"/><ellipse cx="120" cy="365" rx="70" ry="17" fill="none" stroke="#e8b84a" stroke-width="3"/></svg>
+<label class="tap clue" style="left:54.9%;top:65.2%"><input type="checkbox" class="need" id="h2-0" aria-label="Footprints"><span style="transform:rotate(6deg);font-size:86%">👣</span></label>
+<label class="tap clue" style="left:17.5%;top:56.3%"><input type="checkbox" class="need" id="h2-1" aria-label="Camera"><span style="transform:rotate(-2deg);font-size:86%">📷</span></label>
+<label class="tap clue" style="left:24.4%;top:17.9%"><input type="checkbox" class="need" id="h2-2" aria-label="Magnifier"><span style="transform:rotate(-9deg);font-size:86%">🔍</span></label>
+<label class="tap clue" style="left:67.4%;top:55.7%"><input type="checkbox" class="need" id="h2-3" aria-label="Watch"><span style="transform:rotate(-17deg);font-size:86%">⌚</span></label>
+<label class="tap clue" style="left:47.2%;top:84.8%"><input type="checkbox" class="need" id="h2-4" aria-label="Glove"><span style="transform:rotate(-9deg);font-size:86%">🧤</span></label>
+</div><p class="score">Found: </p>
+<div class="foot"><label class="next btn fill"><input type="checkbox" id="hgo2">Next round →</label></div></div>
+<div class="lv lv3"><h3>Round 3 of 5: find the clues</h3>
+<p class="find">Find: 🔍 ⌚ 🗝️ 👣 👓 ✉️</p><div class="scene"><svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="290" fill="#345066"/><rect y="290" width="400" height="110" fill="#6e4122"/><path d="M0 320H400M0 355H400M70 290V320M210 320V355M320 355V400M120 355V400" stroke="#4a2a12" stroke-width="3"/><rect x="24" y="40" width="140" height="190" fill="#4a2a12"/><rect x="30" y="46" width="128" height="178" fill="#2e180a"/><rect x="34" y="56" width="14" height="44" fill="#8a1c12"/><rect x="51" y="48" width="14" height="52" fill="#1f4e6e"/><rect x="68" y="62" width="14" height="38" fill="#b7832a"/><rect x="85" y="51" width="14" height="49" fill="#3f6b3a"/><rect x="102" y="58" width="14" height="42" fill="#6d3a75"/><rect x="119" y="45" width="14" height="55" fill="#a4532a"/><rect x="136" y="60" width="14" height="40" fill="#2f5d62"/><rect x="34" y="121" width="14" height="44" fill="#8a1c12"/><rect x="51" y="113" width="14" height="52" fill="#1f4e6e"/><rect x="68" y="127" width="14" height="38" fill="#b7832a"/><rect x="85" y="116" width="14" height="49" fill="#3f6b3a"/><rect x="102" y="123" width="14" height="42" fill="#6d3a75"/><rect x="119" y="110" width="14" height="55" fill="#a4532a"/><rect x="136" y="125" width="14" height="40" fill="#2f5d62"/><path d="M30 100H158M30 165H158" stroke="#8a5a2a" stroke-width="6"/><rect x="245" y="35" width="120" height="110" fill="#10213f" stroke="#c9a15a" stroke-width="7"/><circle cx="335" cy="65" r="17" fill="#fff1b8"/><path d="M305 35V145M245 90H365" stroke="#c9a15a" stroke-width="4"/><circle cx="205" cy="70" r="26" fill="#f3ead6" stroke="#8a5a2a" stroke-width="5"/><path d="M205 70V52M205 70L219 78" stroke="#222" stroke-width="3"/><rect x="120" y="222" width="180" height="18" fill="#8a5a2a"/><path d="M134 240V330M286 240V330" stroke="#5a3616" stroke-width="12"/><path d="M250 222V180" stroke="#c9a15a" stroke-width="6"/><path d="M225 185L238 152H264L277 185Z" fill="#2f7d57"/><path d="M228 186L180 222H290L275 186Z" fill="#ffe08a" opacity=".3"/><rect x="145" y="206" width="48" height="16" fill="#f3ead6"/><rect x="200" y="200" width="18" height="22" fill="#b3160b"/><path d="M330 330h44l-8 40h-28Z" fill="#a4532a"/><g fill="#3f7a45"><ellipse cx="352" cy="295" rx="14" ry="38"/><ellipse cx="332" cy="307" rx="12" ry="30" transform="rotate(-35 332 307)"/><ellipse cx="373" cy="307" rx="12" ry="30" transform="rotate(35 373 307)"/></g><ellipse cx="120" cy="365" rx="100" ry="26" fill="#8a1c12"/><ellipse cx="120" cy="365" rx="70" ry="17" fill="none" stroke="#e8b84a" stroke-width="3"/></svg>
+<label class="tap clue" style="left:32.6%;top:89.4%"><input type="checkbox" class="need" id="h3-0" aria-label="Magnifier"><span style="transform:rotate(36deg);font-size:79%">🔍</span></label>
+<label class="tap clue" style="left:18.7%;top:43.9%"><input type="checkbox" class="need" id="h3-1" aria-label="Watch"><span style="transform:rotate(23deg);font-size:79%">⌚</span></label>
+<label class="tap clue" style="left:71.1%;top:22.3%"><input type="checkbox" class="need" id="h3-2" aria-label="Old key"><span style="transform:rotate(34deg);font-size:79%">🗝️</span></label>
+<label class="tap clue" style="left:49.1%;top:13.2%"><input type="checkbox" class="need" id="h3-3" aria-label="Footprints"><span style="transform:rotate(18deg);font-size:79%">👣</span></label>
+<label class="tap clue" style="left:63.8%;top:71.9%"><input type="checkbox" class="need" id="h3-4" aria-label="Glasses"><span style="transform:rotate(-32deg);font-size:79%">👓</span></label>
+<label class="tap clue" style="left:34.7%;top:66.3%"><input type="checkbox" class="need" id="h3-5" aria-label="Letter"><span style="transform:rotate(-29deg);font-size:79%">✉️</span></label>
+</div><p class="score">Found: </p>
+<div class="foot"><label class="next btn fill"><input type="checkbox" id="hgo3">Next round →</label></div></div>
+<div class="lv lv4"><h3>Round 4 of 5: find the clues</h3>
+<p class="find">Find: ⌚ 🗝️ 🔍 🔑 👓 👣</p><div class="scene"><svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="290" fill="#345066"/><rect y="290" width="400" height="110" fill="#6e4122"/><path d="M0 320H400M0 355H400M70 290V320M210 320V355M320 355V400M120 355V400" stroke="#4a2a12" stroke-width="3"/><rect x="24" y="40" width="140" height="190" fill="#4a2a12"/><rect x="30" y="46" width="128" height="178" fill="#2e180a"/><rect x="34" y="56" width="14" height="44" fill="#8a1c12"/><rect x="51" y="48" width="14" height="52" fill="#1f4e6e"/><rect x="68" y="62" width="14" height="38" fill="#b7832a"/><rect x="85" y="51" width="14" height="49" fill="#3f6b3a"/><rect x="102" y="58" width="14" height="42" fill="#6d3a75"/><rect x="119" y="45" width="14" height="55" fill="#a4532a"/><rect x="136" y="60" width="14" height="40" fill="#2f5d62"/><rect x="34" y="121" width="14" height="44" fill="#8a1c12"/><rect x="51" y="113" width="14" height="52" fill="#1f4e6e"/><rect x="68" y="127" width="14" height="38" fill="#b7832a"/><rect x="85" y="116" width="14" height="49" fill="#3f6b3a"/><rect x="102" y="123" width="14" height="42" fill="#6d3a75"/><rect x="119" y="110" width="14" height="55" fill="#a4532a"/><rect x="136" y="125" width="14" height="40" fill="#2f5d62"/><path d="M30 100H158M30 165H158" stroke="#8a5a2a" stroke-width="6"/><rect x="245" y="35" width="120" height="110" fill="#10213f" stroke="#c9a15a" stroke-width="7"/><circle cx="335" cy="65" r="17" fill="#fff1b8"/><path d="M305 35V145M245 90H365" stroke="#c9a15a" stroke-width="4"/><circle cx="205" cy="70" r="26" fill="#f3ead6" stroke="#8a5a2a" stroke-width="5"/><path d="M205 70V52M205 70L219 78" stroke="#222" stroke-width="3"/><rect x="120" y="222" width="180" height="18" fill="#8a5a2a"/><path d="M134 240V330M286 240V330" stroke="#5a3616" stroke-width="12"/><path d="M250 222V180" stroke="#c9a15a" stroke-width="6"/><path d="M225 185L238 152H264L277 185Z" fill="#2f7d57"/><path d="M228 186L180 222H290L275 186Z" fill="#ffe08a" opacity=".3"/><rect x="145" y="206" width="48" height="16" fill="#f3ead6"/><rect x="200" y="200" width="18" height="22" fill="#b3160b"/><path d="M330 330h44l-8 40h-28Z" fill="#a4532a"/><g fill="#3f7a45"><ellipse cx="352" cy="295" rx="14" ry="38"/><ellipse cx="332" cy="307" rx="12" ry="30" transform="rotate(-35 332 307)"/><ellipse cx="373" cy="307" rx="12" ry="30" transform="rotate(35 373 307)"/></g><ellipse cx="120" cy="365" rx="100" ry="26" fill="#8a1c12"/><ellipse cx="120" cy="365" rx="70" ry="17" fill="none" stroke="#e8b84a" stroke-width="3"/></svg>
+<label class="tap clue" style="left:62.1%;top:90.4%"><input type="checkbox" class="need" id="h4-0" aria-label="Watch"><span style="transform:rotate(-24deg);font-size:72%">⌚</span></label>
+<label class="tap clue" style="left:76.4%;top:33.1%"><input type="checkbox" class="need" id="h4-1" aria-label="Old key"><span style="transform:rotate(-9deg);font-size:72%">🗝️</span></label>
+<label class="tap clue" style="left:40.6%;top:64.2%"><input type="checkbox" class="need" id="h4-2" aria-label="Magnifier"><span style="transform:rotate(10deg);font-size:72%">🔍</span></label>
+<label class="tap clue" style="left:10.9%;top:47.4%"><input type="checkbox" class="need" id="h4-3" aria-label="Key"><span style="transform:rotate(10deg);font-size:72%">🔑</span></label>
+<label class="tap clue" style="left:22.8%;top:19.5%"><input type="checkbox" class="need" id="h4-4" aria-label="Glasses"><span style="transform:rotate(23deg);font-size:72%">👓</span></label>
+<label class="tap clue" style="left:13.8%;top:72.2%"><input type="checkbox" class="need" id="h4-5" aria-label="Footprints"><span style="transform:rotate(-30deg);font-size:72%">👣</span></label>
+</div><p class="score">Found: </p>
+<div class="foot"><label class="next btn fill"><input type="checkbox" id="hgo4">Next round →</label></div></div>
+<div class="lv lv5"><h3>Round 5 of 5: find the clues</h3>
+<p class="find">Find: 👣 🗝️ 💎 ⌚ 🧤 🔍</p><div class="scene"><svg viewBox="0 0 400 400" aria-hidden="true"><rect width="400" height="290" fill="#345066"/><rect y="290" width="400" height="110" fill="#6e4122"/><path d="M0 320H400M0 355H400M70 290V320M210 320V355M320 355V400M120 355V400" stroke="#4a2a12" stroke-width="3"/><rect x="24" y="40" width="140" height="190" fill="#4a2a12"/><rect x="30" y="46" width="128" height="178" fill="#2e180a"/><rect x="34" y="56" width="14" height="44" fill="#8a1c12"/><rect x="51" y="48" width="14" height="52" fill="#1f4e6e"/><rect x="68" y="62" width="14" height="38" fill="#b7832a"/><rect x="85" y="51" width="14" height="49" fill="#3f6b3a"/><rect x="102" y="58" width="14" height="42" fill="#6d3a75"/><rect x="119" y="45" width="14" height="55" fill="#a4532a"/><rect x="136" y="60" width="14" height="40" fill="#2f5d62"/><rect x="34" y="121" width="14" height="44" fill="#8a1c12"/><rect x="51" y="113" width="14" height="52" fill="#1f4e6e"/><rect x="68" y="127" width="14" height="38" fill="#b7832a"/><rect x="85" y="116" width="14" height="49" fill="#3f6b3a"/><rect x="102" y="123" width="14" height="42" fill="#6d3a75"/><rect x="119" y="110" width="14" height="55" fill="#a4532a"/><rect x="136" y="125" width="14" height="40" fill="#2f5d62"/><path d="M30 100H158M30 165H158" stroke="#8a5a2a" stroke-width="6"/><rect x="245" y="35" width="120" height="110" fill="#10213f" stroke="#c9a15a" stroke-width="7"/><circle cx="335" cy="65" r="17" fill="#fff1b8"/><path d="M305 35V145M245 90H365" stroke="#c9a15a" stroke-width="4"/><circle cx="205" cy="70" r="26" fill="#f3ead6" stroke="#8a5a2a" stroke-width="5"/><path d="M205 70V52M205 70L219 78" stroke="#222" stroke-width="3"/><rect x="120" y="222" width="180" height="18" fill="#8a5a2a"/><path d="M134 240V330M286 240V330" stroke="#5a3616" stroke-width="12"/><path d="M250 222V180" stroke="#c9a15a" stroke-width="6"/><path d="M225 185L238 152H264L277 185Z" fill="#2f7d57"/><path d="M228 186L180 222H290L275 186Z" fill="#ffe08a" opacity=".3"/><rect x="145" y="206" width="48" height="16" fill="#f3ead6"/><rect x="200" y="200" width="18" height="22" fill="#b3160b"/><path d="M330 330h44l-8 40h-28Z" fill="#a4532a"/><g fill="#3f7a45"><ellipse cx="352" cy="295" rx="14" ry="38"/><ellipse cx="332" cy="307" rx="12" ry="30" transform="rotate(-35 332 307)"/><ellipse cx="373" cy="307" rx="12" ry="30" transform="rotate(35 373 307)"/></g><ellipse cx="120" cy="365" rx="100" ry="26" fill="#8a1c12"/><ellipse cx="120" cy="365" rx="70" ry="17" fill="none" stroke="#e8b84a" stroke-width="3"/></svg>
+<label class="tap clue" style="left:76.2%;top:80.0%"><input type="checkbox" class="need" id="h5-0" aria-label="Footprints"><span style="transform:rotate(-40deg);font-size:65%">👣</span></label>
+<label class="tap clue" style="left:31.8%;top:43.6%"><input type="checkbox" class="need" id="h5-1" aria-label="Old key"><span style="transform:rotate(-22deg);font-size:65%">🗝️</span></label>
+<label class="tap clue" style="left:38.4%;top:81.6%"><input type="checkbox" class="need" id="h5-2" aria-label="Diamond"><span style="transform:rotate(13deg);font-size:65%">💎</span></label>
+<label class="tap clue" style="left:87.5%;top:22.2%"><input type="checkbox" class="need" id="h5-3" aria-label="Watch"><span style="transform:rotate(28deg);font-size:65%">⌚</span></label>
+<label class="tap clue" style="left:23.4%;top:28.8%"><input type="checkbox" class="need" id="h5-4" aria-label="Glove"><span style="transform:rotate(7deg);font-size:65%">🧤</span></label>
+<label class="tap clue" style="left:57.3%;top:31.3%"><input type="checkbox" class="need" id="h5-5" aria-label="Magnifier"><span style="transform:rotate(38deg);font-size:65%">🔍</span></label>
+</div><p class="score">Found: </p>
+<div class="foot"><div class="next"><p><strong>🏆 All rooms searched!</strong></p><button class="btn fill" type="reset">Play again from round 1</button></div></div></div>
 </form>
+<form class="panel p-odd">
+<div class="lv lv1"><h3>Round 1 of 8: spot the different one</h3>
+<div class="board" style="grid-template-columns:repeat(3,1fr)"><label class="tile wrong"><input type="checkbox" aria-label="Tile 1: 🐶">🐶</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 2: 🐶">🐶</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 3: 🐶">🐶</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 4: 🐶">🐶</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 5: 🐶">🐶</label><label class="tile right"><input type="checkbox" class=need aria-label="Tile 6: 🐱">🐱</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 7: 🐶">🐶</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 8: 🐶">🐶</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 9: 🐶">🐶</label></div>
+<div class="foot"><label class="next btn fill"><input type="checkbox" id="ogo1">Next round →</label></div></div>
+<div class="lv lv2"><h3>Round 2 of 8: spot the different one</h3>
+<div class="board" style="grid-template-columns:repeat(4,1fr)"><label class="tile wrong"><input type="checkbox" aria-label="Tile 1: 🍎">🍎</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 2: 🍎">🍎</label><label class="tile right"><input type="checkbox" class=need aria-label="Tile 3: 🍅">🍅</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 4: 🍎">🍎</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 5: 🍎">🍎</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 6: 🍎">🍎</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 7: 🍎">🍎</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 8: 🍎">🍎</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 9: 🍎">🍎</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 10: 🍎">🍎</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 11: 🍎">🍎</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 12: 🍎">🍎</label></div>
+<div class="foot"><label class="next btn fill"><input type="checkbox" id="ogo2">Next round →</label></div></div>
+<div class="lv lv3"><h3>Round 3 of 8: spot the different one</h3>
+<div class="board" style="grid-template-columns:repeat(4,1fr)"><label class="tile wrong"><input type="checkbox" aria-label="Tile 1: 🐝">🐝</label><label class="tile right"><input type="checkbox" class=need aria-label="Tile 2: 🐞">🐞</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 3: 🐝">🐝</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 4: 🐝">🐝</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 5: 🐝">🐝</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 6: 🐝">🐝</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 7: 🐝">🐝</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 8: 🐝">🐝</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 9: 🐝">🐝</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 10: 🐝">🐝</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 11: 🐝">🐝</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 12: 🐝">🐝</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 13: 🐝">🐝</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 14: 🐝">🐝</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 15: 🐝">🐝</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 16: 🐝">🐝</label></div>
+<div class="foot"><label class="next btn fill"><input type="checkbox" id="ogo3">Next round →</label></div></div>
+<div class="lv lv4"><h3>Round 4 of 8: spot the different one</h3>
+<div class="board" style="grid-template-columns:repeat(4,1fr)"><label class="tile wrong"><input type="checkbox" aria-label="Tile 1: 🌕">🌕</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 2: 🌕">🌕</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 3: 🌕">🌕</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 4: 🌕">🌕</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 5: 🌕">🌕</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 6: 🌕">🌕</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 7: 🌕">🌕</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 8: 🌕">🌕</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 9: 🌕">🌕</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 10: 🌕">🌕</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 11: 🌕">🌕</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 12: 🌕">🌕</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 13: 🌕">🌕</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 14: 🌕">🌕</label><label class="tile right"><input type="checkbox" class=need aria-label="Tile 15: 🌖">🌖</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 16: 🌕">🌕</label></div>
+<div class="foot"><label class="next btn fill"><input type="checkbox" id="ogo4">Next round →</label></div></div>
+<div class="lv lv5"><h3>Round 5 of 8: spot the different one</h3>
+<div class="board" style="grid-template-columns:repeat(5,1fr)"><label class="tile wrong"><input type="checkbox" aria-label="Tile 1: 🙂">🙂</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 2: 🙂">🙂</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 3: 🙂">🙂</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 4: 🙂">🙂</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 5: 🙂">🙂</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 6: 🙂">🙂</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 7: 🙂">🙂</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 8: 🙂">🙂</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 9: 🙂">🙂</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 10: 🙂">🙂</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 11: 🙂">🙂</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 12: 🙂">🙂</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 13: 🙂">🙂</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 14: 🙂">🙂</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 15: 🙂">🙂</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 16: 🙂">🙂</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 17: 🙂">🙂</label><label class="tile right"><input type="checkbox" class=need aria-label="Tile 18: 🙃">🙃</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 19: 🙂">🙂</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 20: 🙂">🙂</label></div>
+<div class="foot"><label class="next btn fill"><input type="checkbox" id="ogo5">Next round →</label></div></div>
+<div class="lv lv6"><h3>Round 6 of 8: spot the different one</h3>
+<div class="board" style="grid-template-columns:repeat(5,1fr)"><label class="tile wrong"><input type="checkbox" aria-label="Tile 1: 🕐">🕐</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 2: 🕐">🕐</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 3: 🕐">🕐</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 4: 🕐">🕐</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 5: 🕐">🕐</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 6: 🕐">🕐</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 7: 🕐">🕐</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 8: 🕐">🕐</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 9: 🕐">🕐</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 10: 🕐">🕐</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 11: 🕐">🕐</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 12: 🕐">🕐</label><label class="tile right"><input type="checkbox" class=need aria-label="Tile 13: 🕑">🕑</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 14: 🕐">🕐</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 15: 🕐">🕐</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 16: 🕐">🕐</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 17: 🕐">🕐</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 18: 🕐">🕐</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 19: 🕐">🕐</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 20: 🕐">🕐</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 21: 🕐">🕐</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 22: 🕐">🕐</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 23: 🕐">🕐</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 24: 🕐">🕐</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 25: 🕐">🕐</label></div>
+<div class="foot"><label class="next btn fill"><input type="checkbox" id="ogo6">Next round →</label></div></div>
+<div class="lv lv7"><h3>Round 7 of 8: spot the different one</h3>
+<div class="board" style="grid-template-columns:repeat(6,1fr)"><label class="tile wrong"><input type="checkbox" aria-label="Tile 1: 🍊">🍊</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 2: 🍊">🍊</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 3: 🍊">🍊</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 4: 🍊">🍊</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 5: 🍊">🍊</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 6: 🍊">🍊</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 7: 🍊">🍊</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 8: 🍊">🍊</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 9: 🍊">🍊</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 10: 🍊">🍊</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 11: 🍊">🍊</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 12: 🍊">🍊</label><label class="tile right"><input type="checkbox" class=need aria-label="Tile 13: 🍑">🍑</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 14: 🍊">🍊</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 15: 🍊">🍊</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 16: 🍊">🍊</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 17: 🍊">🍊</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 18: 🍊">🍊</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 19: 🍊">🍊</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 20: 🍊">🍊</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 21: 🍊">🍊</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 22: 🍊">🍊</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 23: 🍊">🍊</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 24: 🍊">🍊</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 25: 🍊">🍊</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 26: 🍊">🍊</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 27: 🍊">🍊</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 28: 🍊">🍊</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 29: 🍊">🍊</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 30: 🍊">🍊</label></div>
+<div class="foot"><label class="next btn fill"><input type="checkbox" id="ogo7">Next round →</label></div></div>
+<div class="lv lv8"><h3>Round 8 of 8: spot the different one</h3>
+<div class="board" style="grid-template-columns:repeat(6,1fr)"><label class="tile wrong"><input type="checkbox" aria-label="Tile 1: 🌲">🌲</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 2: 🌲">🌲</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 3: 🌲">🌲</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 4: 🌲">🌲</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 5: 🌲">🌲</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 6: 🌲">🌲</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 7: 🌲">🌲</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 8: 🌲">🌲</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 9: 🌲">🌲</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 10: 🌲">🌲</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 11: 🌲">🌲</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 12: 🌲">🌲</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 13: 🌲">🌲</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 14: 🌲">🌲</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 15: 🌲">🌲</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 16: 🌲">🌲</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 17: 🌲">🌲</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 18: 🌲">🌲</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 19: 🌲">🌲</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 20: 🌲">🌲</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 21: 🌲">🌲</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 22: 🌲">🌲</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 23: 🌲">🌲</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 24: 🌲">🌲</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 25: 🌲">🌲</label><label class="tile right"><input type="checkbox" class=need aria-label="Tile 26: 🌳">🌳</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 27: 🌲">🌲</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 28: 🌲">🌲</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 29: 🌲">🌲</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 30: 🌲">🌲</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 31: 🌲">🌲</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 32: 🌲">🌲</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 33: 🌲">🌲</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 34: 🌲">🌲</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 35: 🌲">🌲</label><label class="tile wrong"><input type="checkbox" aria-label="Tile 36: 🌲">🌲</label></div>
+<div class="foot"><div class="next"><p><strong>🏆 Super eyes! You beat every round.</strong></p><button class="btn fill" type="reset">Play again from round 1</button></div></div></div>
+</form>
+<form class="panel p-bal">
+<div class="lv lv1"><h3>Round 1 of 5: pop every balloon</h3>
+<div class="sky2"><label class="tap balloon" style="left:41.3%;top:48.1%"><input type="checkbox" class="need" id="b1-0" aria-label="Balloon 1"><span style="animation-duration:3.55s;animation-delay:-0.14s">🎈</span></label>
+<label class="tap balloon" style="left:41.8%;top:25.7%"><input type="checkbox" class="need" id="b1-1" aria-label="Balloon 2"><span style="animation-duration:3.02s;animation-delay:-0.75s">🎈</span></label>
+<label class="tap balloon" style="left:89.7%;top:44.9%"><input type="checkbox" class="need" id="b1-2" aria-label="Balloon 3"><span style="animation-duration:3.57s;animation-delay:-1.91s">🎈</span></label>
+<label class="tap balloon" style="left:18.0%;top:57.3%"><input type="checkbox" class="need" id="b1-3" aria-label="Balloon 4"><span style="animation-duration:3.53s;animation-delay:-0.95s">🎈</span></label>
+<label class="tap balloon" style="left:53.0%;top:84.1%"><input type="checkbox" class="need" id="b1-4" aria-label="Balloon 5"><span style="animation-duration:2.90s;animation-delay:-0.98s">🎈</span></label>
+</div><p class="score">Popped: </p>
+<div class="foot"><label class="next btn fill"><input type="checkbox" id="bgo1">Next round →</label></div></div>
+<div class="lv lv2"><h3>Round 2 of 5: pop every balloon</h3>
+<div class="sky2"><label class="tap balloon" style="left:89.2%;top:48.0%"><input type="checkbox" class="need" id="b2-0" aria-label="Balloon 1"><span style="animation-duration:3.14s;animation-delay:-0.18s">🎈</span></label>
+<label class="tap balloon" style="left:34.6%;top:22.1%"><input type="checkbox" class="need" id="b2-1" aria-label="Balloon 2"><span style="animation-duration:3.40s;animation-delay:-1.04s">🎈</span></label>
+<label class="tap balloon" style="left:70.5%;top:68.0%"><input type="checkbox" class="need" id="b2-2" aria-label="Balloon 3"><span style="animation-duration:3.48s;animation-delay:-0.71s">🎈</span></label>
+<label class="tap balloon" style="left:48.2%;top:64.3%"><input type="checkbox" class="need" id="b2-3" aria-label="Balloon 4"><span style="animation-duration:2.59s;animation-delay:-1.08s">🎈</span></label>
+<label class="tap balloon" style="left:51.3%;top:26.8%"><input type="checkbox" class="need" id="b2-4" aria-label="Balloon 5"><span style="animation-duration:2.95s;animation-delay:-1.27s">🎈</span></label>
+<label class="tap balloon" style="left:65.6%;top:81.4%"><input type="checkbox" class="need" id="b2-5" aria-label="Balloon 6"><span style="animation-duration:3.10s;animation-delay:-1.58s">🎈</span></label>
+<label class="tap balloon" style="left:71.2%;top:34.0%"><input type="checkbox" class="need" id="b2-6" aria-label="Balloon 7"><span style="animation-duration:3.29s;animation-delay:-0.39s">🎈</span></label>
+</div><p class="score">Popped: </p>
+<div class="foot"><label class="next btn fill"><input type="checkbox" id="bgo2">Next round →</label></div></div>
+<div class="lv lv3"><h3>Round 3 of 5: pop every balloon</h3>
+<div class="sky2"><label class="tap balloon" style="left:28.6%;top:41.9%"><input type="checkbox" class="need" id="b3-0" aria-label="Balloon 1"><span style="animation-duration:2.46s;animation-delay:-0.68s">🎈</span></label>
+<label class="tap balloon" style="left:74.9%;top:26.4%"><input type="checkbox" class="need" id="b3-1" aria-label="Balloon 2"><span style="animation-duration:2.48s;animation-delay:-1.97s">🎈</span></label>
+<label class="tap balloon" style="left:49.4%;top:67.3%"><input type="checkbox" class="need" id="b3-2" aria-label="Balloon 3"><span style="animation-duration:2.64s;animation-delay:-0.00s">🎈</span></label>
+<label class="tap balloon" style="left:90.1%;top:71.8%"><input type="checkbox" class="need" id="b3-3" aria-label="Balloon 4"><span style="animation-duration:3.03s;animation-delay:-0.69s">🎈</span></label>
+<label class="tap balloon" style="left:47.7%;top:25.9%"><input type="checkbox" class="need" id="b3-4" aria-label="Balloon 5"><span style="animation-duration:2.69s;animation-delay:-1.67s">🎈</span></label>
+<label class="tap balloon" style="left:58.6%;top:37.5%"><input type="checkbox" class="need" id="b3-5" aria-label="Balloon 6"><span style="animation-duration:2.01s;animation-delay:-0.78s">🎈</span></label>
+<label class="tap balloon" style="left:75.3%;top:66.7%"><input type="checkbox" class="need" id="b3-6" aria-label="Balloon 7"><span style="animation-duration:2.77s;animation-delay:-0.40s">🎈</span></label>
+<label class="tap balloon" style="left:37.7%;top:86.0%"><input type="checkbox" class="need" id="b3-7" aria-label="Balloon 8"><span style="animation-duration:3.01s;animation-delay:-0.87s">🎈</span></label>
+<label class="tap balloon" style="left:15.6%;top:18.9%"><input type="checkbox" class="need" id="b3-8" aria-label="Balloon 9"><span style="animation-duration:2.68s;animation-delay:-0.17s">🎈</span></label>
+</div><p class="score">Popped: </p>
+<div class="foot"><label class="next btn fill"><input type="checkbox" id="bgo3">Next round →</label></div></div>
+<div class="lv lv4"><h3>Round 4 of 5: pop every balloon</h3>
+<div class="sky2"><label class="tap balloon" style="left:86.6%;top:66.6%"><input type="checkbox" class="need" id="b4-0" aria-label="Balloon 1"><span style="animation-duration:2.53s;animation-delay:-1.55s">🎈</span></label>
+<label class="tap balloon" style="left:47.0%;top:68.2%"><input type="checkbox" class="need" id="b4-1" aria-label="Balloon 2"><span style="animation-duration:2.19s;animation-delay:-1.55s">🎈</span></label>
+<label class="tap balloon" style="left:16.0%;top:23.2%"><input type="checkbox" class="need" id="b4-2" aria-label="Balloon 3"><span style="animation-duration:1.59s;animation-delay:-0.28s">🎈</span></label>
+<label class="tap balloon" style="left:90.4%;top:13.1%"><input type="checkbox" class="need" id="b4-3" aria-label="Balloon 4"><span style="animation-duration:2.20s;animation-delay:-0.24s">🎈</span></label>
+<label class="tap balloon" style="left:57.4%;top:46.8%"><input type="checkbox" class="need" id="b4-4" aria-label="Balloon 5"><span style="animation-duration:1.48s;animation-delay:-1.36s">🎈</span></label>
+<label class="tap balloon" style="left:54.0%;top:12.6%"><input type="checkbox" class="need" id="b4-5" aria-label="Balloon 6"><span style="animation-duration:2.09s;animation-delay:-0.96s">🎈</span></label>
+<label class="tap balloon" style="left:17.4%;top:68.7%"><input type="checkbox" class="need" id="b4-6" aria-label="Balloon 7"><span style="animation-duration:2.41s;animation-delay:-1.77s">🎈</span></label>
+<label class="tap balloon" style="left:20.4%;top:87.0%"><input type="checkbox" class="need" id="b4-7" aria-label="Balloon 8"><span style="animation-duration:1.47s;animation-delay:-0.38s">🎈</span></label>
+<label class="tap balloon" style="left:35.7%;top:52.9%"><input type="checkbox" class="need" id="b4-8" aria-label="Balloon 9"><span style="animation-duration:1.45s;animation-delay:-0.20s">🎈</span></label>
+<label class="tap balloon" style="left:69.7%;top:80.1%"><input type="checkbox" class="need" id="b4-9" aria-label="Balloon 10"><span style="animation-duration:1.99s;animation-delay:-0.06s">🎈</span></label>
+<label class="tap balloon" style="left:21.5%;top:50.3%"><input type="checkbox" class="need" id="b4-10" aria-label="Balloon 11"><span style="animation-duration:2.56s;animation-delay:-0.13s">🎈</span></label>
+</div><p class="score">Popped: </p>
+<div class="foot"><label class="next btn fill"><input type="checkbox" id="bgo4">Next round →</label></div></div>
+<div class="lv lv5"><h3>Round 5 of 5: pop every balloon</h3>
+<div class="sky2"><label class="tap balloon" style="left:35.7%;top:85.9%"><input type="checkbox" class="need" id="b5-0" aria-label="Balloon 1"><span style="animation-duration:2.14s;animation-delay:-0.46s">🎈</span></label>
+<label class="tap balloon" style="left:58.7%;top:26.4%"><input type="checkbox" class="need" id="b5-1" aria-label="Balloon 2"><span style="animation-duration:2.09s;animation-delay:-0.17s">🎈</span></label>
+<label class="tap balloon" style="left:31.7%;top:50.1%"><input type="checkbox" class="need" id="b5-2" aria-label="Balloon 3"><span style="animation-duration:1.30s;animation-delay:-1.81s">🎈</span></label>
+<label class="tap balloon" style="left:75.2%;top:50.1%"><input type="checkbox" class="need" id="b5-3" aria-label="Balloon 4"><span style="animation-duration:1.19s;animation-delay:-1.51s">🎈</span></label>
+<label class="tap balloon" style="left:80.8%;top:82.4%"><input type="checkbox" class="need" id="b5-4" aria-label="Balloon 5"><span style="animation-duration:2.02s;animation-delay:-1.70s">🎈</span></label>
+<label class="tap balloon" style="left:43.2%;top:41.2%"><input type="checkbox" class="need" id="b5-5" aria-label="Balloon 6"><span style="animation-duration:1.83s;animation-delay:-1.89s">🎈</span></label>
+<label class="tap balloon" style="left:33.8%;top:20.4%"><input type="checkbox" class="need" id="b5-6" aria-label="Balloon 7"><span style="animation-duration:1.48s;animation-delay:-1.07s">🎈</span></label>
+<label class="tap balloon" style="left:47.4%;top:68.5%"><input type="checkbox" class="need" id="b5-7" aria-label="Balloon 8"><span style="animation-duration:1.62s;animation-delay:-0.99s">🎈</span></label>
+<label class="tap balloon" style="left:16.7%;top:79.1%"><input type="checkbox" class="need" id="b5-8" aria-label="Balloon 9"><span style="animation-duration:1.38s;animation-delay:-0.56s">🎈</span></label>
+<label class="tap balloon" style="left:22.3%;top:62.4%"><input type="checkbox" class="need" id="b5-9" aria-label="Balloon 10"><span style="animation-duration:1.99s;animation-delay:-0.37s">🎈</span></label>
+<label class="tap balloon" style="left:90.5%;top:42.1%"><input type="checkbox" class="need" id="b5-10" aria-label="Balloon 11"><span style="animation-duration:2.11s;animation-delay:-0.54s">🎈</span></label>
+<label class="tap balloon" style="left:16.6%;top:39.2%"><input type="checkbox" class="need" id="b5-11" aria-label="Balloon 12"><span style="animation-duration:0.97s;animation-delay:-0.18s">🎈</span></label>
+<label class="tap balloon" style="left:87.8%;top:19.7%"><input type="checkbox" class="need" id="b5-12" aria-label="Balloon 13"><span style="animation-duration:1.29s;animation-delay:-1.22s">🎈</span></label>
+</div><p class="score">Popped: </p>
+<div class="foot"><div class="next"><p><strong>🏆 Every balloon popped!</strong></p><button class="btn fill" type="reset">Play again from round 1</button></div></div></div>
+</form>
+<div class="panel p-quit card"><h3>👋 Thanks for playing!</h3><p>Choose a game above to continue where you left off.</p></div>
+</div>
 </section>
 
 <section>
@@ -188,7 +341,7 @@ ul{padding-left:20px}
 <h3>Projects</h3><p><strong>Digital Detective</strong> · Python<br><a href="https://github.com/kartiksharma76053/digital-detective-8006" target="_blank" rel="noopener">View on GitHub</a></p>
 <ul><li>A detective-themed project in which the player solves a case</li><li>Players follow clues and apply logical reasoning</li></ul>
 <p><strong>Mind Detective</strong> · HTML, CSS</p>
-<ul><li>A five-level logic puzzle game for ages 13 and up</li></ul>
+<ul><li>Three children's games: hidden clues, odd one out and balloon pop</li></ul>
 <h3>Achievements</h3><ul><li>2-time Mr. Himachal in bodybuilding</li><li>2-time winner in weightlifting</li></ul>
 </div>
 </div>
